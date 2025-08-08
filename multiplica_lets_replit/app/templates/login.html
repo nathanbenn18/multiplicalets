@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar</title>
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body class="centered">
+  <div class="card auth">
+    <h1>Multiplica+Lets</h1>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <label>E-mail</label>
+      <input type="email" name="email" required>
+      <label>Senha</label>
+      <input type="password" name="senha" required>
+      <button class="btn primary">Entrar</button>
+    </form>
+  </div>
+</body>
+</html>

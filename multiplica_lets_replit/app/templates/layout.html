@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Multiplica+Lets" }}</title>
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <script defer src="/static/js/filters.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand"><a href="/">Multiplica+Lets</a></div>
+    <div class="links">
+      <a href="/requisicoes/">Requisições</a>
+      <a href="/saberes/">Saberes</a>
+      <a href="/meus-pontos">Meus Pontos</a>
+      <a href="/ranking">Ranking</a>
+      <a href="/notificacoes">Notificações</a>
+      <a href="/admin/backup">Admin</a>
+    </div>
+    <form action="/logout" method="post">
+      <button class="btn btn-ghost">Sair</button>
+    </form>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">© {{ 2025 }} Multiplica+Lets</footer>
+  <script>
+    // Toggle dark/light
+    (function(){
+      const root = document.documentElement;
+      const mode = localStorage.getItem("theme") || "dark";
+      root.setAttribute("data-theme", mode);
+      window.toggleTheme = function(){
+        const now = root.getAttribute("data-theme")==="dark" ? "light":"dark";
+        root.setAttribute("data-theme", now);
+        localStorage.setItem("theme", now);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="header-row">
+  <h2>Requisições</h2>
+  <a class="btn primary" href="/requisicoes/nova">Nova</a>
+</div>
+<table class="table">
+  <thead><tr><th>#</th><th>Título</th><th>Status</th><th>Data</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.titulo }}</td>
+      <td><span class="badge {{ r.status.value }}">{{ r.status.value }}</span></td>
+      <td>{{ r.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+      <td>
+        <a class="btn" href="/requisicoes/{{ r.id }}/entregas">Entregas</a>
+        {% if user.role.value in ["gestor","admin"] and r.status.value == "pendente" %}
+        <form style="display:inline" method="post" action="/requisicoes/{{ r.id }}/aprovar">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <button class="btn success">Aprovar</button>
+        </form>
+        <form style="display:inline" method="post" action="/requisicoes/{{ r.id }}/negar">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <button class="btn danger">Negar</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

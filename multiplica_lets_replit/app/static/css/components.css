@@ -1,0 +1,4 @@
+.filters { display:flex; gap:10px; margin: 10px 0; }
+details.card { cursor:pointer; }
+details.card > summary { list-style:none; font-weight:600; }
+details.card[open] { outline: 1px dashed var(--border); }

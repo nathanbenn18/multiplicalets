@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="grid-3">
+  <div class="card">
+    <h3>Olá, {{ user.nome }}</h3>
+    <p>Bem-vindo ao Multiplica+Lets.</p>
+    <button class="btn" onclick="location.href='/requisicoes/nova'">Nova Requisição</button>
+  </div>
+  <div class="card">
+    <h3>Seus pontos</h3>
+    <div class="big">{{ pontos }}</div>
+    <p>Bônus a cada 30 pontos.</p>
+  </div>
+  <div class="card">
+    <h3>Central de Saberes</h3>
+    <p>Aprenda com o time e compartilhe conteúdo.</p>
+    <button class="btn" onclick="location.href='/saberes/'">Abrir</button>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="header-row">
+  <h2>Central de Saberes</h2>
+  {% if user.role.value in ["gestor","admin"] %}
+  <details class="card">
+    <summary>Publicar novo item</summary>
+    <form method="post" action="/saberes">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <label>Título</label>
+      <input name="titulo" required>
+      <label>Descrição</label>
+      <textarea name="descricao" rows="4"></textarea>
+      <label>Área</label>
+      <input name="area" value="Geral">
+      <label>Tags (separadas por vírgula)</label>
+      <input name="tags" placeholder="ex.: conteúdo, vendas">
+      <button class="btn primary">Publicar</button>
+    </form>
+  </details>
+  {% endif %}
+</div>
+
+<form class="filters">
+  <input name="q" value="{{ q }}" placeholder="Buscar por título, descrição ou tag…">
+  <input name="area" value="{{ area }}" placeholder="Área (opcional)">
+  <button class="btn">Filtrar</button>
+</form>
+
+<table class="table">
+  <thead><tr><th>#</th><th>Título</th><th>Área</th><th>Tags</th><th>Data</th></tr></thead>
+  <tbody>
+    {% for i in rows %}
+    <tr>
+      <td>{{ i.id }}</td>
+      <td>{{ i.titulo }}</td>
+      <td>{{ i.area }}</td>
+      <td>{{ i.tags }}</td>
+      <td>{{ i.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

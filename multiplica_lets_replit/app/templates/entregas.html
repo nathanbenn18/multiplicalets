@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Entregas — Requisição #{{ req.id }} ({{ req.titulo }})</h2>
+<form method="post" action="/entregas" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <input type="hidden" name="request_id" value="{{ req.id }}">
+  <label>Tipo</label>
+  <select name="tipo" required>
+    <option value="certificado">Certificado</option>
+    <option value="conteudo">Conteúdo escrito</option>
+    <option value="apresentacao">Apresentação</option>
+  </select>
+  <label>Descrição</label>
+  <textarea name="descricao" rows="3"></textarea>
+  <label>Anexo (PDF/IMG até 15MB)</label>
+  <input type="file" name="arquivo" accept=".pdf,.png,.jpg,.jpeg,.webp">
+  <button class="btn primary">Enviar entrega</button>
+</form>
+
+<h3>Histórico</h3>
+<table class="table">
+  <thead><tr><th>#</th><th>Tipo</th><th>Status</th><th>Anexo</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for d in items %}
+    <tr>
+      <td>{{ d.id }}</td>
+      <td>{{ d.tipo.value }}</td>
+      <td><span class="badge {{ d.status.value }}">{{ d.status.value }}</span></td>
+      <td>
+        {% if d.file_id %}
+          <a class="btn" href="/arquivo/{{ d.file_id }}" target="_blank">Abrir</a>
+        {% else %}-{% endif %}
+      </td>
+      <td>
+        {% if user.role.value in ["gestor","admin"] and d.status.value == "pendente" %}
+        <form method="post" action="/entregas/{{ d.id }}/validar">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <button class="btn success">Validar</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Nova Requisição</h2>
+<form method="post" action="/requisicoes">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <div class="grid-2">
+    <div>
+      <label>Título do curso</label>
+      <input name="titulo" required>
+    </div>
+    <div>
+      <label>Link</label>
+      <input name="link" required>
+    </div>
+    <div>
+      <label>Carga horária</label>
+      <input name="carga_horaria" required>
+    </div>
+    <div class="col-2">
+      <label>Justificativa</label>
+      <textarea name="justificativa" rows="5" required></textarea>
+    </div>
+  </div>
+  <button class="btn primary">Enviar</button>
+</form>
+{% endblock %}

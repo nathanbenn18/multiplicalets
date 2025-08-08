@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Meus Pontos</h2>
+<p>Total: <b>{{ total }}</b></p>
+<table class="table">
+  <thead><tr><th>Data</th><th>Pontos</th><th>Motivo</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+      <td>{{ r.pontos }}</td>
+      <td>{{ r.motivo }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
